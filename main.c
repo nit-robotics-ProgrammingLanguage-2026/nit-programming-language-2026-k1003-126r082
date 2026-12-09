@@ -33,16 +33,18 @@ Student data[18] = {
     int a, b;
     if (scanf("%d %d", &a, &b) != 2) return 0;
 
-    int max = -1;
-    int maxno = 0;
-    for (int i = a; i < b; i++)
+    
+int best_index = a;
+
+for (int current = a + 1; current <= b; current++)
+{
+    if (data[current].e > data[best_index].e)
     {
-        if (data[i].e >= max)
-        {
-            max = data[i].e;
-            maxno = i;
-        }
+        best_index = current;
     }
-    printf("%d", data[maxno].id);
+}
+
+printf("%d", data[best_index].id);
+
     return 0;
 }
